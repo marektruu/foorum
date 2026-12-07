@@ -1,0 +1,321 @@
+{
+ "nimi": "Foorum Teehoiutööd 2026",
+ "kuupaev": "2026-12-08",
+ "ajavoond": "Europe/Tallinn",
+ "koht": "Ukuaru muusikamaja, Vabaduse 4, Rakvere",
+ "kava": [
+  {
+   "id": "01",
+   "algus": "09:15",
+   "lopp": "10:00",
+   "liik": "paus",
+   "pealkiri": "Tere tulemast Ukuaru muusikamajja, hommikukohv",
+   "esinejad": []
+  },
+  {
+   "id": "02",
+   "algus": "10:00",
+   "lopp": "10:05",
+   "liik": "ettekanne",
+   "pealkiri": "Avasõnad",
+   "esinejad": [
+    {
+     "nimi": "Eno Lints",
+     "asutus": "Skepast&Puhkim OÜ"
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "algus": "10:05",
+   "lopp": "10:30",
+   "liik": "ettekanne",
+   "pealkiri": "Inseneri väljakutsed Ukuarut ehitades",
+   "esinejad": [
+    {
+     "nimi": "Mikk Jalak",
+     "asutus": "Revin Grupp OÜ"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "algus": "10:30",
+   "lopp": "10:50",
+   "liik": "ettekanne",
+   "pealkiri": "Riigitee nr 11230 Harju-Risti – Riguldi – Võntküla km 3,0–6,58 rekonstrueerimine",
+   "esinejad": [
+    {
+     "nimi": "Andreas Printsmann",
+     "asutus": "Leonhard Weiss Viater OÜ"
+    }
+   ],
+   "osalised": [
+    {
+     "roll": "Projekteerija",
+     "kes": "Landverk OÜ"
+    },
+    {
+     "roll": "Tellija projektijuht",
+     "kes": "Diana Dvoretskaja, Transpordiamet"
+    },
+    {
+     "roll": "Ehitaja projektijuht",
+     "kes": "Andreas Printsmann, Leonhard Weiss Viater OÜ"
+    },
+    {
+     "roll": "Omanikujärelevalve",
+     "kes": "Karel Saar, Sweco EST OÜ ja T-Model Järelevalve OÜ"
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "algus": "10:50",
+   "lopp": "11:10",
+   "liik": "ettekanne",
+   "pealkiri": "Mäo liiklussõlme bussipeatuste ja teenindava taristu ehitamine",
+   "esinejad": [
+    {
+     "nimi": "Mihhail Kravtšenko",
+     "asutus": "Krami OÜ"
+    }
+   ],
+   "osalised": [
+    {
+     "roll": "Projekteerija",
+     "kes": "OÜ Esprii"
+    },
+    {
+     "roll": "Tellija projektijuht",
+     "kes": "Priit Moor, Transpordiamet"
+    },
+    {
+     "roll": "Ehitaja projektijuht",
+     "kes": "Mihhail Kravtšenko, Krami OÜ"
+    },
+    {
+     "roll": "Omanikujärelevalve",
+     "kes": "Tanel Stroo, Novica OÜ"
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "algus": "11:10",
+   "lopp": "11:30",
+   "liik": "ettekanne",
+   "pealkiri": "Riigitee 52 Viljandi–Rõngu km 25,093–41,42 Mustla–Kaubi lõigu rekonstrueerimine, sh Tarvastu silla ehitus ja Suislepa silla rekonstrueerimine",
+   "esinejad": [
+    {
+     "nimi": "Riho Tahker",
+     "asutus": "TREV-2 Grupp AS"
+    }
+   ],
+   "osalised": [
+    {
+     "roll": "Projekteerija",
+     "kes": "Roadplan OÜ"
+    },
+    {
+     "roll": "Tellija projektijuht",
+     "kes": "Ott Joala, Transpordiamet"
+    },
+    {
+     "roll": "Ehitaja projektijuht",
+     "kes": "Halmar Heinmets ja Riho Tahker, TREV-2 Grupp AS"
+    },
+    {
+     "roll": "Omanikujärelevalve",
+     "kes": "Mihkel Kask, MK3 OÜ"
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "algus": "11:30",
+   "lopp": "11:50",
+   "liik": "ettekanne",
+   "pealkiri": "Riigitee 3 Jõhvi–Tartu–Valga km 143,85–147,245 jalg- ja jalgrattatee ja tunneli ehitus",
+   "esinejad": [
+    {
+     "nimi": "Aleksandr Lember",
+     "asutus": "Tariston AS"
+    },
+    {
+     "nimi": "Silver Kruus",
+     "asutus": "Lacados OÜ"
+    }
+   ],
+   "osalised": [
+    {
+     "roll": "Projekteerija",
+     "kes": "Selektor Projekt OÜ"
+    },
+    {
+     "roll": "Tellija projektijuht",
+     "kes": "Rao Jürison, Transpordiamet"
+    },
+    {
+     "roll": "Ehitaja projektijuht",
+     "kes": "Aleksandr Lember, Tariston AS"
+    },
+    {
+     "roll": "Omanikujärelevalve",
+     "kes": "Silver Kruus, Lacados OÜ"
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "algus": "11:50",
+   "lopp": "12:15",
+   "liik": "ettekanne",
+   "pealkiri": "Paldiski Lõunasadama multifunktsionaalne kai „Tuuli“",
+   "esinejad": [
+    {
+     "nimi": "Raido Kivinurm",
+     "asutus": "Insenerehituse AS"
+    }
+   ],
+   "osalised": [
+    {
+     "roll": "Projekteerija",
+     "kes": "Priit Põldre, OÜ EstKonsult"
+    },
+    {
+     "roll": "Tellija projektijuht",
+     "kes": "Riho Joala, AS Tallinna Sadam"
+    },
+    {
+     "roll": "Ehitaja projektijuht",
+     "kes": "Raido Kivinurm, Insenerehituse AS; Aleksei Matvejev, AS BMGS"
+    },
+    {
+     "roll": "Omanikujärelevalve",
+     "kes": "Gennadi Konstantinov, AS Tallinna Sadam"
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "algus": "12:15",
+   "lopp": "13:10",
+   "liik": "paus",
+   "pealkiri": "Lõuna",
+   "esinejad": []
+  },
+  {
+   "id": "10",
+   "algus": "13:10",
+   "lopp": "13:35",
+   "liik": "ettekanne",
+   "pealkiri": "Tulevikukliima Läänemere piirkonnas: kindlad ja vähemkindlad prognoosid",
+   "esinejad": [
+    {
+     "nimi": "Prof. Piia Post",
+     "asutus": "Tartu Ülikool"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "algus": "13:35",
+   "lopp": "13:55",
+   "liik": "ettekanne",
+   "pealkiri": "Uut asfaldi taaskasutuses",
+   "esinejad": [
+    {
+     "nimi": "Karli Kontson",
+     "asutus": "Transpordiamet"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "algus": "13:55",
+   "lopp": "14:15",
+   "liik": "ettekanne",
+   "pealkiri": "Taristuehituse digitaliseerimine – Eesti edusammud?",
+   "esinejad": [
+    {
+     "nimi": "Anti Palmi",
+     "asutus": "Transpordiamet"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "algus": "14:15",
+   "lopp": "14:35",
+   "liik": "ettekanne",
+   "pealkiri": "Riigiteedel korrashoidu tagades",
+   "esinejad": [
+    {
+     "nimi": "Urmas Jõeveer",
+     "asutus": "Verston Eesti OÜ"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "algus": "14:35",
+   "lopp": "15:00",
+   "liik": "paus",
+   "pealkiri": "Kohvipaus",
+   "esinejad": []
+  },
+  {
+   "id": "15",
+   "algus": "15:00",
+   "lopp": "15:20",
+   "liik": "ettekanne",
+   "pealkiri": "Riigiteede ehitusobjektid 2026–2027",
+   "esinejad": [
+    {
+     "nimi": "Janno Sammul",
+     "asutus": "Transpordiamet"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "algus": "15:20",
+   "lopp": "15:40",
+   "liik": "ettekanne",
+   "pealkiri": "Rail Baltica ehitusobjektid 2026–2027",
+   "esinejad": [
+    {
+     "nimi": "Andrus Aavaste",
+     "asutus": "Rail Baltic Estonia OÜ"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "algus": "15:40",
+   "lopp": "16:00",
+   "liik": "ettekanne",
+   "pealkiri": "Tasaseim tee ja mõnda veel",
+   "esinejad": [
+    {
+     "nimi": "Romet Raun",
+     "asutus": "AS Teede Tehnokeskus"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "algus": "16:00",
+   "lopp": "16:10",
+   "liik": "ettekanne",
+   "pealkiri": "Moderaatori kokkuvõte päevast",
+   "esinejad": [
+    {
+     "nimi": "Eno Lints",
+     "asutus": "Skepast&Puhkim OÜ"
+    }
+   ]
+  }
+ ]
+}

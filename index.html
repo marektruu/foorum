@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Foorum">
+  <meta name="theme-color" content="#14395b">
+  <meta name="color-scheme" content="light dark">
+  <title>Foorum</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="ylarida">
+      <h1 id="nimi">Foorum</h1>
+      <span id="kell" aria-label="Kell Tallinnas"></span>
+    </div>
+    <p id="koht"></p>
+  </header>
+
+  <p id="viga" class="riba oht" role="alert" hidden></p>
+  <button id="uuendus" class="riba" type="button" hidden>Uus versioon on olemas. Puuduta, et värskendada.</button>
+  <button id="avaekraan-hoiatus" class="riba hoiatus" type="button" hidden>Enne märkmete tegemist lisa leht avaekraanile. Vaata juhist ›</button>
+
+  <main>
+    <section id="vaade-ettekanne" class="vaade">
+      <div id="olek" class="olek">
+        <strong id="olek-silt"></strong>
+        <button id="jargi" type="button" hidden>Järgi kella</button>
+        <button id="hoia" type="button">Hoia siin</button>
+        <p id="jargmine"></p>
+      </div>
+      <div id="ootel" class="riba hoiatus" hidden>
+        <span id="ootel-tekst"></span>
+        <button id="liigu" type="button">Liigu sinna</button>
+      </div>
+
+      <p id="aeg" class="aeg"></p>
+      <h2 id="pealkiri"></h2>
+      <ul id="esinejad"></ul>
+      <details id="osalised-plokk"><summary>Osalised</summary><dl id="osalised"></dl></details>
+      <details id="taust-plokk"><summary>Taustainfo</summary><div id="taust"></div></details>
+
+      <label id="redaktori-silt" for="redaktor">Uus märge</label>
+      <textarea id="redaktor" rows="5" placeholder="Kirjuta siia. Salvestub automaatselt."></textarea>
+      <div class="redaktori-jalus">
+        <span id="salvestatud" aria-live="polite"></span>
+        <button id="valmis" type="button" hidden>Valmis</button>
+      </div>
+      <ul id="markmed"></ul>
+
+      <h3>Fotod</h3>
+      <p id="fotosid-pole" class="vaike">Selle ettekande juures pole veel fotosid.</p>
+      <div id="fotod"></div>
+    </section>
+
+    <section id="vaade-kava" class="vaade" hidden>
+      <ol id="kava"></ol>
+    </section>
+
+    <section id="vaade-eksport" class="vaade" hidden>
+      <h2>Eksport</h2>
+      <p id="kokku"></p>
+      <p id="viimati"></p>
+      <button id="koosta" type="button" class="suur">1. Koosta ZIP</button>
+      <p id="eksport-olek" aria-live="polite"></p>
+      <button id="jaga" type="button" class="suur" hidden>2. Jaga…</button>
+      <button id="laadi" type="button" class="suur teine" hidden>Laadi alla</button>
+      <p class="vaike">ZIP-is on markmed.md, markmed.json ja fotod ettekannete kaupa. Leht ise ei saada midagi kuhugi.</p>
+      <p id="pysivus" class="vaike"></p>
+    </section>
+
+    <section id="vaade-juhis" class="vaade" hidden>
+      <h2>Lisa iPhone'i avaekraanile</h2>
+      <ol class="juhis">
+        <li>Ava see leht <strong>Safaris</strong>.</li>
+        <li>Vajuta jagamisnuppu (ruut noolega üles; vajadusel enne menüü „…“).</li>
+        <li>Vali <strong>Lisa avakuvale</strong> (Add to Home Screen) ja <strong>Lisa</strong>.</li>
+        <li>Ava Foorum avakuvalt, kuni võrk on olemas, ja oota, kuni allpool on kirjas „Võrguta kasutamiseks valmis“.</li>
+      </ol>
+      <p class="riba hoiatus"><strong>Tähtis:</strong> avakuva rakendusel on Safarist eraldi salvestusruum. Lisa leht enne avakuvale ja tee märkmed ainult seal.</p>
+      <ul class="juhis">
+        <li>Siin tehtud fotod ei pruugi jõuda iPhone'i fotoalbumisse. Need on olemas ainult selles rakenduses, kuni ekspordid.</li>
+        <li>Ära kustuta rakendust ega Safari veebisaidi andmeid enne eksportimist.</li>
+        <li>Ekspordi ka päeva jooksul, näiteks lõuna ajal.</li>
+      </ul>
+      <p id="vorguta">Võrguta töö ettevalmistamine…</p>
+    </section>
+  </main>
+
+  <div id="tegevused">
+    <button id="pildista" type="button">📷 Pildista</button>
+    <button id="galeriist" type="button">🖼️ Galeriist</button>
+    <button id="kirjuta" type="button">✏️ Märge</button>
+  </div>
+  <input id="kaamera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="galerii" type="file" accept="image/*" multiple hidden>
+
+  <nav>
+    <button type="button" data-vaade="kava">Kava</button>
+    <button type="button" data-vaade="ettekanne">Ettekanne</button>
+    <button type="button" data-vaade="eksport">Eksport</button>
+    <button type="button" data-vaade="juhis">Juhis</button>
+  </nav>
+
+  <p id="teade" role="status" hidden></p>
+
+  <dialog id="tostmine">
+    <h2>Tõsta ettekande alla</h2>
+    <div id="sihid"></div>
+    <button id="tostmine-sulge" type="button" class="suur teine">Loobu</button>
+  </dialog>
+
+  <dialog id="foto">
+    <p id="foto-aeg"></p>
+    <img id="suur-pilt" alt="Foto">
+    <div class="nupurida">
+      <button id="foto-tosta" type="button">Tõsta</button>
+      <button id="foto-kustuta" type="button" class="oht">Kustuta</button>
+      <button id="foto-sulge" type="button">Sulge</button>
+    </div>
+  </dialog>
+</body>
+</html>
