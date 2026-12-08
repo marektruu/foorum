@@ -77,7 +77,6 @@ main .riba { width: 100%; }
 
 .olek { background: var(--kaart); border: 2px solid var(--joon); border-radius: 14px; padding: 10px 12px; margin: 8px 0 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .olek.kaib { background: var(--kaib); border-color: var(--kaib-joon); }
-.olek.kasitsi { background: var(--hoiatus); border-color: var(--hoiatus-joon); }
 .olek strong { flex: 1; min-width: 55%; }
 #jargmine { width: 100%; margin: 0; white-space: pre-line; font-size: .9rem; }
 

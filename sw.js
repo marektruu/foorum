@@ -1,5 +1,5 @@
 // Rakenduse failide muutmisel SUURENDA VERSIOONI, muidu jäävad telefoni vanad failid.
-const VERSIOON = 'v2';
+const VERSIOON = 'v3';
 const PUHVER = `foorum-${VERSIOON}`;
 
 const KOHUSTUSLIKUD = [

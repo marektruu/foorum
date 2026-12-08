@@ -1,4 +1,4 @@
-import { ajaOsad, seisKellaJargi, vaadatav, koostaEksport, leiaTaust, exifAeg } from './loogika.js';
+import { ajaOsad, seisKellaJargi, algValik, koostaEksport, leiaTaust, exifAeg } from './loogika.js';
 import { looZip } from './zip.js';
 import * as db from './db.js';
 
@@ -8,7 +8,8 @@ const $ = (id) => document.getElementById(id);
 let andmed = null;
 let taust = null;
 let seis = null;
-let kasitsi = null; // {id, kuupaev}: käsitsi valik kehtib samal päeval
+let kinnitatud = null; // {id, kuupaev}: viimati kinnitatud punkt, kehtib samal päeval
+let pakutud = null; // kella järgi pakutav punkt, mida pole veel kinnitatud
 let naidatud = null; // ees oleva kavapunkti id
 let mustand = null; // redaktoris olev märge
 let taimer = null;
@@ -74,62 +75,52 @@ function andmedMuutusid() {
 
 // ---------- aeg ja valik ----------
 
-function vaata({ sunni = false } = {}) {
+function vaata() {
   const nyyd = new Date();
   seis = seisKellaJargi(andmed, nyyd);
-  if (kasitsi && kasitsi.kuupaev !== seis.kuupaev) kasitsi = null;
-  const { id } = vaadatav(andmed, seis, kasitsi?.id);
-
   $('kell').textContent = ajaOsad(nyyd, andmed.ajavoond).kell;
-  $('ootel').hidden = true;
-  if (id !== naidatud) {
-    if (!sunni && naidatud && document.activeElement === $('redaktor')) {
-      // Ära vaheta ettekannet kirjutamise ajal.
-      $('ootel-tekst').textContent = `Kella järgi nüüd: ${punkt(id).pealkiri}`;
-      $('ootel').hidden = false;
-    } else {
-      const automaatne = naidatud && !sunni;
-      naita(id);
-      if (automaatne) teade(`Nüüd: ${punkt(id).pealkiri}`);
-    }
+  if (!naidatud) kinnita(algValik(andmed, seis, kinnitatud));
+
+  // Kell ainult pakub; ettekannet vahetab kasutaja.
+  const pakkumine = seis.autoId === naidatud ? null : seis.autoId;
+  $('ootel').hidden = !pakkumine;
+  if (pakkumine) {
+    const p = punkt(pakkumine);
+    const silt = seis.praegune?.id === pakkumine ? 'Kava järgi käib nüüd' : 'Kava järgi järgmine';
+    $('ootel-tekst').textContent = `${silt}: ${p.algus} ${p.pealkiri}`;
+    if (pakkumine !== pakutud) teade(`${silt}: ${p.pealkiri}`);
   }
+  pakutud = pakkumine;
   renderOlek();
   renderKava();
 }
 
-function vali(id) {
-  // Kella järgi käiva punkti valimine tähendab "järgi kella".
-  kasitsi = id === seis.praegune?.id ? null : { id, kuupaev: seis.kuupaev };
-  salvestaValik();
-  vaata({ sunni: true });
+/** Näitab punkti ja jätab selle meelde, et ka uuesti avamisel see ei vahetuks. */
+function kinnita(id) {
+  naita(id);
+  kinnitatud = { id, kuupaev: seis.kuupaev };
+  kirjuta(() => db.paneSeade('kinnitatud', kinnitatud)).catch(() => {});
 }
 
-function salvestaValik() {
-  kirjuta(() => db.paneSeade('kasitsi', kasitsi)).catch(() => {});
+function vali(id) {
+  if (id !== naidatud) kinnita(id);
+  vaata();
 }
 
 function renderOlek() {
-  const onKasitsi = Boolean(kasitsi);
   const kaib = seis.praegune?.id === naidatud;
   let silt;
-  if (onKasitsi) silt = kaib ? '📌 KÄSITSI VALITUD (käib ka kella järgi)' : '📌 KÄSITSI VALITUD';
-  else if (kaib) silt = '● KÄIB PRAEGU';
+  if (kaib) silt = '● KÄIB PRAEGU';
   else if (seis.faas === 'enne') silt = 'Konverents pole veel alanud';
   else if (seis.faas === 'parast') silt = 'Konverents on lõppenud';
-  else silt = 'Vaheaeg: näidatakse järgmist';
+  else if (punkt(naidatud).lopp <= ajaOsad(new Date(), andmed.ajavoond).kell) silt = 'Kava järgi juba lõppenud';
+  else silt = 'Kava järgi pole veel alanud';
 
   $('olek-silt').textContent = silt;
-  $('olek').className = `olek${onKasitsi ? ' kasitsi' : kaib ? ' kaib' : ''}`;
-  $('jargi').hidden = !onKasitsi;
-  $('hoia').hidden = onKasitsi;
-
-  const read = [];
-  if (seis.praegune && !kaib) read.push(`Praegu kella järgi: ${seis.praegune.algus} ${seis.praegune.pealkiri}`);
-  if (seis.jargmine) {
-    const paev = seis.kuupaev === andmed.kuupaev ? '' : ` ${andmed.kuupaev.split('-').reverse().join('.')}`;
-    read.push(`Järgmine:${paev} ${seis.jargmine.algus} ${seis.jargmine.pealkiri}`);
-  }
-  $('jargmine').textContent = read.join('\n');
+  $('olek').className = `olek${kaib ? ' kaib' : ''}`;
+  $('jargmine').textContent = seis.jargmine
+    ? `Järgmine:${seis.kuupaev === andmed.kuupaev ? '' : ` ${andmed.kuupaev.split('-').reverse().join('.')}`} ${seis.jargmine.algus} ${seis.jargmine.pealkiri}`
+    : '';
 }
 
 // ---------- vaated ----------
@@ -502,11 +493,11 @@ async function loeJson(tee) {
 
 async function laeSalvestatud() {
   const [m, f, valik, viimati] = await Promise.all([
-    db.koik('markmed'), db.koik('fotod'), db.loe('seaded', 'kasitsi'), db.loe('seaded', 'viimaneEksport'),
+    db.koik('markmed'), db.koik('fotod'), db.loe('seaded', 'kinnitatud'), db.loe('seaded', 'viimaneEksport'),
   ]);
   for (const k of m) markmed.set(k.id, k);
   for (const k of f) fotod.set(k.id, k);
-  kasitsi = valik ?? null;
+  kinnitatud = valik ?? null;
   viimaneEksport = viimati ?? null;
 }
 
@@ -546,13 +537,7 @@ function seoSundmused() {
   for (const n of document.querySelectorAll('nav button')) n.onclick = () => ava(n.dataset.vaade);
   $('viga').onclick = () => { $('viga').hidden = true; };
   $('uuendus').onclick = () => { lopetaMarge(); jarjekord.then(() => location.reload()); };
-  $('jargi').onclick = () => { kasitsi = null; salvestaValik(); vaata({ sunni: true }); };
-  $('hoia').onclick = () => {
-    kasitsi = { id: naidatud, kuupaev: seis.kuupaev };
-    salvestaValik();
-    vaata();
-  };
-  $('liigu').onclick = () => { $('redaktor').blur(); vaata({ sunni: true }); };
+  $('liigu').onclick = () => { $('redaktor').blur(); vali(seis.autoId); };
 
   $('redaktor').addEventListener('input', trykkimine);
   $('redaktor').addEventListener('focus', () => document.body.classList.add('kirjutab'));

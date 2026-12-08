@@ -50,12 +50,15 @@ export function seisKellaJargi(andmed, hetk) {
   return { faas, praegune, jargmine, autoId, kuupaev };
 }
 
-/** Milline punkt on ees: käsitsi valitud (kui kehtib) või kella järgi. */
-export function vaadatav(andmed, seis, kasitsiId) {
-  if (kasitsiId && andmed.kava.some((p) => p.id === kasitsiId)) {
-    return { id: kasitsiId, kasitsi: true };
+/**
+ * Punkt, mis avatakse rakenduse käivitamisel: täna kinnitatud, selle puudumisel kella järgi.
+ * Edasi vahetub ettekanne ainult kasutaja kinnitusel.
+ */
+export function algValik(andmed, seis, kinnitatud) {
+  if (kinnitatud?.kuupaev === seis.kuupaev && andmed.kava.some((p) => p.id === kinnitatud.id)) {
+    return kinnitatud.id;
   }
-  return { id: seis.autoId, kasitsi: false };
+  return seis.autoId;
 }
 
 /** Failinimeks sobiv tekst; täpitähed jäävad alles. */
