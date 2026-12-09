@@ -132,6 +132,7 @@ function ava(vaade) {
   }
   $('tegevused').hidden = vaade !== 'ettekanne';
   if (vaade === 'eksport') renderEksport();
+  if (vaade === 'kokkuvote') laeKokkuvote();
   window.scrollTo(0, 0);
 }
 
@@ -481,6 +482,40 @@ function renderEksport() {
       + (uusi ? ` Pärast seda lisatud või muudetud: ${uusi}.` : '');
   }
   $('viimati').textContent = tekst;
+}
+
+// ---------- kokkuvõte ----------
+
+/** Lihtne Markdown: pealkirjad (#, ##) ja loendid (-); kõik tekst läheb textContent'i. */
+function renderMd(tekst) {
+  const sisu = [];
+  let loend = null;
+  for (const rida of tekst.split(/\r?\n/)) {
+    const m = /^(#{1,3})\s+(.*)$/.exec(rida);
+    const l = /^(\s*)-\s+(.*)$/.exec(rida);
+    if (l) {
+      if (!loend) { loend = el('ul'); sisu.push(loend); }
+      loend.append(el('li', { text: l[2], class: l[1] ? 'sisu' : '' }));
+      continue;
+    }
+    loend = null;
+    if (m) sisu.push(el(m[1].length === 1 ? 'h2' : 'h3', { text: m[2] }));
+    else if (rida.trim()) sisu.push(el('p', { text: rida.replace(/^_|_$/g, '') }));
+  }
+  return sisu;
+}
+
+let kokkuvoteLaetud = false;
+async function laeKokkuvote() {
+  if (kokkuvoteLaetud) return;
+  try {
+    const vastus = await fetch('./kokkuvote.md');
+    if (!vastus.ok) throw new Error(String(vastus.status));
+    $('kokkuvote').replaceChildren(...renderMd(await vastus.text()));
+    kokkuvoteLaetud = true;
+  } catch {
+    $('kokkuvote').replaceChildren(el('p', { class: 'vaike', text: 'Kokkuvõtet ei õnnestunud laadida. Proovi võrguühendusega uuesti.' }));
+  }
 }
 
 // ---------- käivitus ----------

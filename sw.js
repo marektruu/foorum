@@ -1,5 +1,5 @@
 // Rakenduse failide muutmisel SUURENDA VERSIOONI, muidu jäävad telefoni vanad failid.
-const VERSIOON = 'v3';
+const VERSIOON = 'v4';
 const PUHVER = `foorum-${VERSIOON}`;
 
 const KOHUSTUSLIKUD = [
@@ -7,9 +7,9 @@ const KOHUSTUSLIKUD = [
   './kava.json', './manifest.webmanifest',
 ];
 // Nende puudumine ei tohi võrguta tööd katki teha.
-const VALIKULISED = ['./taust.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
+const VALIKULISED = ['./taust.json', './kokkuvote.md', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 // Andmefailid võetakse võimalusel võrgust, et parandused jõuaksid kohale ka ilma uue versioonita.
-const ANDMED = ['kava.json', 'taust.json'];
+const ANDMED = ['kava.json', 'taust.json', 'kokkuvote.md'];
 
 const varske = (tee) => new Request(tee, { cache: 'reload' });
 
